@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  background: #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #1e3a8a 0, #020617 42%, #020617 100%);
+}
+
+.camera-feed {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 210px;
+  height: 118px;
+  object-fit: cover;
+  transform: scaleX(-1);
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  border-radius: 20px;
+  opacity: 0.72;
+  z-index: 12;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.4);
+}
+
+.mathboard-shell,
+.board-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.board-stage {
+  cursor: crosshair;
+}
+
+.panel {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 22px;
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(18px);
+  z-index: 20;
+}
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 178px;
+  padding: 0 8px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-radius: 15px;
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.28);
+}
+
+.toolbar-brand strong,
+.toolbar-brand small {
+  display: block;
+  line-height: 1.05;
+}
+
+.toolbar-brand strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.toolbar-brand small {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.toolbar-tools,
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tool-btn,
+.action-btn,
+.air-toggle,
+.equation-grid button,
+.property-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.tool-btn {
+  min-width: 86px;
+  padding: 10px 11px;
+  font-weight: 700;
+}
+
+.tool-btn:hover,
+.action-btn:hover,
+.air-toggle:hover,
+.equation-grid button:hover,
+.property-panel button:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+}
+
+.tool-btn.active,
+.air-toggle.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: transparent;
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.3);
+}
+
+.tool-btn kbd {
+  min-width: 22px;
+  padding: 2px 5px;
+  color: #475569;
+  background: rgba(226, 232, 240, 0.92);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tool-btn.active kbd {
+  color: #1e3a8a;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.action-btn {
+  min-height: 42px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.action-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  transform: none;
+  box-shadow: none;
+}
+
+.action-btn.primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  border-color: transparent;
+}
+
+.action-btn.danger {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: rgba(248, 113, 113, 0.36);
+}
+
+.air-status {
+  position: fixed;
+  top: 104px;
+  left: 18px;
+  width: 245px;
+  padding: 14px;
+}
+
+.air-toggle {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 13px;
+}
+
+.status-row span {
+  color: #64748b;
+}
+
+.status-row strong {
+  color: #0f172a;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.hint-text {
+  margin-top: 10px;
+  padding: 10px;
+  color: #075985;
+  background: #e0f2fe;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.equation-palette {
+  position: fixed;
+  right: 18px;
+  top: 104px;
+  width: 292px;
+  padding: 14px;
+}
+
+.palette-title {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #475569;
+}
+
+.equation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.equation-grid button {
+  min-height: 42px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.selected-equation {
+  position: fixed;
+  right: 18px;
+  top: 104px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 245px;
+  padding: 12px 14px;
+}
+
+.equation-palette + .selected-equation {
+  top: 470px;
+}
+
+.selected-equation span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.selected-equation strong {
+  font-size: 18px;
+}
+
+.property-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 220px;
+  padding: 14px;
+}
+
+.property-panel strong {
+  font-size: 17px;
+  text-transform: capitalize;
+}
+
+.property-panel span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.property-panel button {
+  min-height: 38px;
+  margin-top: 4px;
+  color: #991b1b;
+  background: #fee2e2;
+  font-weight: 800;
+}
+
+.loading-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.2);
+  z-index: 50;
+  font-weight: 800;
+}
+
+.loading-dot {
+  width: 10px;
+  height: 10px;
+  background: #0284c7;
+  border-radius: 999px;
+  animation: pulse 900ms ease-in-out infinite alternate;
+}
+
+.blocking-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 6, 23, 0.28);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.blocking-card {
+  width: min(520px, 100%);
+  padding: 28px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+  pointer-events: auto;
+}
+
+.blocking-card h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+
+.blocking-card p {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.blocking-card span {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.78);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    width: calc(100vw - 32px);
+  }
+
+  .toolbar-brand,
+  .toolbar-tools,
+  .toolbar-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .air-status {
+    top: auto;
+    bottom: 148px;
+  }
+}
+
+@media (max-width: 760px) {
+  .camera-feed,
+  .selected-equation,
+  .property-panel {
+    display: none;
+  }
+
+  .air-status,
+  .equation-palette {
+    width: calc(100vw - 36px);
+    left: 18px;
+    right: auto;
+  }
+
+  .equation-palette {
+    top: auto;
+    bottom: 18px;
+  }
+}

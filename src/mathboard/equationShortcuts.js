@@ -1,0 +1,17 @@
+export const EQUATION_SHORTCUTS = [
+  { label: 'x²', value: 'x²' },
+  { label: '√x', value: '√x' },
+  { label: 'π', value: 'π' },
+  { label: 'θ', value: 'θ' },
+  { label: '∠ABC', value: '∠ABC' },
+  { label: '△ABC', value: '△ABC' },
+  { label: 'a²+b²=c²', value: 'a² + b² = c²' },
+  { label: 'sin θ', value: 'sin θ' },
+  { label: 'cos θ', value: 'cos θ' },
+  { label: 'tan θ', value: 'tan θ' },
+  { label: 'dy/dx', value: 'dy/dx' },
+  { label: '∫f(x)dx', value: '∫ f(x) dx' },
+  { label: 'lim', value: 'lim x→0' },
+  { label: 'log', value: 'logₐ x' },
+  { label: 'Σ', value: 'Σ n' },
+];
